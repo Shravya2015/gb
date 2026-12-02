@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAND BROWN | Cyber & Technology Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080e;
+  --panel:#0c1421;
+  --blue:#00d9ff;
+  --gold:#d9ad58;
+  --white:#f3f7ff;
+  --muted:#9aa9bc;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+.container{width:min(1160px,90%);margin:auto}
+nav{
+ position:fixed;top:0;width:100%;z-index:100;
+ background:rgba(5,8,14,.86);backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(0,217,255,.13);
+}
+.navinner{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:13px;color:#c5d0df;transition:.3s}
+.navlinks a:hover{color:var(--blue)}
+.navbtn,.primary{
+ background:linear-gradient(110deg,var(--blue),#1685ff);
+ color:#001018;padding:13px 21px;border:0;border-radius:5px;
+ font-weight:800;font-size:12px;letter-spacing:1px;
+ box-shadow:0 0 22px rgba(0,217,255,.2);
+ transition:.3s;
+}
+.navbtn:hover,.primary:hover{transform:translateY(-3px);box-shadow:0 0 32px #00d9ff66}
+.menu{display:none;background:none;color:white;border:0;font-size:26px}
+.hero{
+ min-height:100vh;display:flex;align-items:center;position:relative;
+ padding:140px 0 90px;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 45%,#06344a55,transparent 48%),
+ radial-gradient(ellipse at 10% 80%,#72511c22,transparent 40%);
+}
+.gridbg{position:absolute;inset:0;opacity:.14;pointer-events:none;
+ background-image:linear-gradient(#00d9ff22 1px,transparent 1px),linear-gradient(90deg,#00d9ff22 1px,transparent 1px);
+ background-size:55px 55px;mask-image:linear-gradient(to bottom,black,transparent)}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:4px;margin-bottom:25px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(42px,7vw,82px);line-height:1.12;letter-spacing:-3px}
+.hero h1 span{color:var(--blue);text-shadow:0 0 35px #00d9ff55}
+.hero p{max-width:590px;color:var(--muted);line-height:1.9;margin:25px 0 32px;font-size:15px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.secondary{padding:13px 22px;border:1px solid #ffffff35;border-radius:5px;font-size:12px;font-weight:700}
+.secondary:hover{border-color:var(--blue);color:var(--blue)}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #00d9ff33;background:#00d9ff0b;border-radius:30px;color:#b5edff;font-size:11px;margin-bottom:28px}
+.dot{width:7px;height:7px;background:#00e6a8;border-radius:50%;box-shadow:0 0 12px #00e6a8}
+.hero-stats{display:flex;gap:45px;margin-top:65px;flex-wrap:wrap}
+.stat strong{display:block;font-family:Orbitron;font-size:25px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.hero-art{position:absolute;right:5%;top:25%;width:330px;height:330px;border:1px solid #00d9ff35;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 80px #00d9ff12,inset 0 0 60px #00d9ff12}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px dashed #00d9ff55;border-radius:50%;inset:25px;animation:spin 24s linear infinite}
+.hero-art:after{inset:-30px;border-color:#d9ad5844;animation-direction:reverse;animation-duration:35s}
+.shield{font-size:120px;filter:drop-shadow(0 0 30px #00d9ff88);animation:float 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-15px)}}
+section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:50px}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:800}
+.section-head h2{font-family:Orbitron;font-size:clamp(27px,4vw,42px);margin:14px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.about{background:#080e18}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{min-height:350px;border:1px solid #00d9ff33;border-radius:12px;display:grid;place-items:center;
+ background:radial-gradient(circle,#06354a88,transparent 65%),#0b1524;position:relative;overflow:hidden}
+.about-visual .bigicon{font-size:120px;filter:drop-shadow(0 0 30px #00d9ff66)}
+.corner{position:absolute;border:1px solid var(--gold);width:35px;height:35px}
+.c1{top:18px;left:18px;border-right:0;border-bottom:0}
+.c2{bottom:18px;right:18px;border-left:0;border-top:0}
+.about-copy h2{font-family:Orbitron;font-size:34px;line-height:1.3;margin:15px 0}
+.about-copy p{color:var(--muted);font-size:14px;line-height:1.9;margin:14px 0}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.feature{padding:15px;border:1px solid #ffffff12;background:#ffffff05;border-radius:7px;font-size:12px}
+.feature b{color:var(--blue);display:block;margin-bottom:6px}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course{background:linear-gradient(145deg,#111d2c,#09111d);border:1px solid #ffffff12;border-radius:10px;padding:27px;transition:.35s;position:relative;overflow:hidden}
+.course:hover{transform:translateY(-8px);border-color:#00d9ff88;box-shadow:0 15px 45px #00d9ff12}
+.course-icon{font-size:31px;margin-bottom:22px}
+.course small{color:var(--gold);letter-spacing:2px;font-size:9px;font-weight:800}
+.course h3{font-family:Orbitron;font-size:16px;margin:12px 0}
+.course p{color:var(--muted);font-size:12px;line-height:1.8;min-height:65px}
+.course a{display:inline-block;color:var(--blue);font-size:11px;font-weight:800;margin-top:20px}
+.why{background:#080e18}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{text-align:center;padding:28px 17px;border:1px solid #ffffff12;background:#0c1421;border-radius:9px}
+.why-card div{font-size:29px;margin-bottom:16px}
+.why-card h3{font-size:14px;margin-bottom:10px}
+.why-card p{font-size:11px;color:var(--muted);line-height:1.7}
+.admission{background:radial-gradient(ellipse at center,#06324955,transparent 70%)}
+.admission-wrap{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.admission-copy h2{font-family:Orbitron;font-size:38px;line-height:1.3;margin:15px 0}
+.admission-copy p{color:var(--muted);line-height:1.9;font-size:14px}
+.form{background:#0c1421;padding:30px;border:1px solid #00d9ff35;border-radius:10px}
+.form h3{font-family:Orbitron;margin-bottom:22px;font-size:18px}
+.form input,.form select,.form textarea{
+ width:100%;padding:14px;background:#070d17;border:1px solid #ffffff1b;
+ color:white;border-radius:5px;margin-bottom:13px;font:13px Inter;outline:none
+}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--blue)}
+.form textarea{resize:vertical;min-height:90px}
+.form button{width:100%;padding:15px}
+.careers{background:#080e18}
+.career-box{border:1px solid #d9ad5844;padding:45px;border-radius:10px;text-align:center;background:linear-gradient(120deg,#101827,#171626)}
+.career-box h2{font-family:Orbitron;font-size:30px;margin:12px 0}
+.career-box p{color:var(--muted);font-size:13px;line-height:1.8;max-width:650px;margin:0 auto 25px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{padding:25px;background:#0c1421;border:1px solid #ffffff12;border-radius:8px}
+.contact-card span{font-size:25px}
+.contact-card h3{font-size:14px;margin:14px 0 8px}
+.contact-card p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+footer{background:#03060a;border-top:1px solid #ffffff12;padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+footer .logo{font-size:16px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ .hero-art{opacity:.25;right:-100px}
+ .courses-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .navlinks{display:none;position:absolute;top:78px;left:0;width:100%;background:#080e18;padding:25px;flex-direction:column;align-items:flex-start}
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ .navbtn{display:none}
+ .hero h1{letter-spacing:-2px}
+ .hero-art{width:240px;height:240px;right:-125px;top:35%;opacity:.18}
+ .hero-stats{gap:25px}
+ .about-grid,.admission-wrap{grid-template-columns:1fr;gap:30px}
+ .courses-grid,.contact-grid{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .career-box{padding:30px 20px}
+ .features{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="container navinner">
+  <a href="#home" class="logo">GRAND <span>BROWN.</span></a>
+  <div class="navlinks" id="navlinks">
+   <a href="#home">HOME</a><a href="#about">ABOUT</a>
+   <a href="#courses">COURSES</a><a href="#careers">CAREERS</a>
+   <a href="#contact">CONTACT</a>
+  </div>
+  <a class="navbtn" href="#admission">JOIN THE ACADEMY ↗</a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="gridbg"></div>
+ <div class="container">
+  <div class="hero-content">
+   <div class="hero-tag"><span class="dot"></span> NEXT GENERATION TECHNOLOGY EDUCATION</div>
+   <div class="eyebrow">WELCOME TO THE FUTURE</div>
+   <h1>LEARN. BUILD.<br><span>SECURE.</span> INNOVATE.</h1>
+   <p>Explore the world of cybersecurity, ethical hacking, programming, artificial intelligence and modern technology. Build skills for a digital future with GRAND BROWN.</p>
+   <div class="hero-actions">
+    <a class="primary" href="#courses">EXPLORE COURSES ↗</a>
+    <a class="secondary" href="#about">DISCOVER OUR ACADEMY</a>
+   </div>
+   <div class="hero-stats">
+    <div class="stat"><strong>06+</strong><small>LEARNING DOMAINS</small></div>
+    <div class="stat"><strong>100%</strong><small>SKILL-FOCUSED</small></div>
+    <div class="stat"><strong>∞</strong><small>POSSIBILITIES</small></div>
+   </div>
+  </div>
+ </div>
+ <div class="hero-art"><div class="shield">🛡️</div></div>
+</header>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-visual reveal">
+   <span class="corner c1"></span><span class="corner c2"></span>
+   <div class="bigicon">💻</div>
+  </div>
+  <div class="about-copy reveal">
+   <div class="kicker">WHO WE ARE</div>
+   <h2>THE FUTURE IS BUILT BY THOSE WHO LEARN.</h2>
+   <p>GRAND BROWN is a technology academy concept designed to help learners explore digital skills, understand modern technology and develop practical knowledge.</p>
+   <p>From programming fundamentals to cybersecurity awareness, discover new possibilities and build confidence through learning.</p>
+   <div class="features">
+    <div class="feature"><b>01 / PRACTICAL</b>Hands-on learning</div>
+    <div class="feature"><b>02 / MODERN</b>Updated technology topics</div>
+    <div class="feature"><b>03 / GUIDED</b>Structured learning paths</div>
+    <div class="feature"><b>04 / FUTURE</b>Career-focused skills</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="courses">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">OUR LEARNING PROGRAMS</div>
+   <h2>EXPLORE THE TECH WORLD</h2>
+   <p>Discover a learning path that matches your curiosity and ambitions.</p>
+  </div>
+  <div class="courses-grid">
+   <article class="course reveal"><div class="course-icon">🛡️</div><small>01 / SECURITY</small><h3>CYBERSECURITY</h3><p>Learn digital safety, security fundamentals, threat awareness and defensive practices.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+   <article class="course reveal"><div class="course-icon">🔐</div><small>02 / SECURITY</small><h3>ETHICAL HACKING</h3><p>Explore ethical security testing concepts, responsible practices and legal lab learning.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+   <article class="course reveal"><div class="course-icon">⌨️</div><small>03 / DEVELOPMENT</small><h3>PROGRAMMING</h3><p>Build a strong foundation in coding, logic, algorithms and software development.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+   <article class="course reveal"><div class="course-icon">🌐</div><small>04 / DEVELOPMENT</small><h3>WEB DEVELOPMENT</h3><p>Learn to create responsive websites using HTML, CSS, JavaScript and modern tools.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+   <article class="course reveal"><div class="course-icon">🤖</div><small>05 / INNOVATION</small><h3>AI & TECHNOLOGY</h3><p>Discover artificial intelligence concepts, automation and emerging technologies.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+   <article class="course reveal"><div class="course-icon">🖥️</div><small>06 / FUNDAMENTALS</small><h3>COMPUTER & NETWORKING</h3><p>Understand computer systems, operating systems, networks and digital foundations.</p><a href="#admission">ENQUIRE NOW ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="why">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">THE GRAND BROWN EDGE</div><h2>WHY LEARN WITH US?</h2><p>A learning experience built around curiosity, skills and responsible technology.</p></div>
+  <div class="why-grid">
+   <div class="why-card reveal"><div>🎯</div><h3>Clear Learning Paths</h3><p>Organised topics that help learners progress step by step.</p></div>
+   <div class="why-card reveal"><div>⚡</div><h3>Modern Skills</h3><p>Explore technologies shaping today's digital world.</p></div>
+   <div class="why-card reveal"><div>🧪</div><h3>Practical Projects</h3><p>Build and experiment in safe, authorised learning environments.</p></div>
+   <div class="why-card reveal"><div>🚀</div><h3>Future Ready</h3><p>Develop problem-solving and technical confidence.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="admission" id="admission">
+ <div class="container admission-wrap">
+  <div class="admission-copy reveal">
+   <div class="kicker">START YOUR JOURNEY</div>
+   <h2>YOUR NEXT CHAPTER STARTS HERE.</h2>
+   <p>Interested in technology? Send an enquiry to GRAND BROWN and ask about available courses, batches, fees and admission details.</p>
+   <p style="margin-top:20px;color:var(--gold)">LEARN WITH PURPOSE. BUILD WITH CONFIDENCE.</p>
+  </div>
+  <form class="form reveal" id="enquiryForm">
+   <h3>ADMISSION ENQUIRY</h3>
+   <input id="studentName" placeholder="Your full name" required>
+   <input id="studentPhone" type="tel" placeholder="Your phone number" required>
+   <input id="studentEmail" type="email" placeholder="Your email address">
+   <select id="courseChoice" required>
+    <option value="">Select your course</option>
+    <option>Cybersecurity</option><option>Ethical Hacking</option>
+    <option>Programming</option><option>Web Development</option>
+    <option>AI & Technology</option><option>Computer & Networking</option>
+   </select>
+   <textarea id="studentMessage" placeholder="Tell us what you want to learn"></textarea>
+   <button class="primary" type="submit">SEND ENQUIRY VIA WHATSAPP ↗</button>
+   <p style="font-size:10px;color:var(--muted);margin-top:12px">Your enquiry will open in WhatsApp for you to send.</p>
+  </form>
+ </div>
+</section>
+
+<section class="careers" id="careers">
+ <div class="container">
+  <div class="career-box reveal">
+   <div class="kicker">GROW WITH GRAND BROWN</div>
+   <h2>BUILD THE FUTURE WITH US.</h2>
+   <p>Interested in teaching, technology, mentoring or working with our academy? Contact us to discuss potential opportunities.</p>
+   <a class="primary" href="#contact">EXPLORE OPPORTUNITIES ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">GET IN TOUCH</div><h2>LET'S CONNECT.</h2><p>Have a question about courses or admissions? Reach out to the academy.</p></div>
+  <div class="contact-grid">
+   <div class="contact-card reveal"><span>📞</span><h3>PHONE</h3><p>+91 XXXXX XXXXX</p></div>
+   <div class="contact-card reveal"><span>✉️</span><h3>EMAIL</h3><p>your-email@example.com</p></div>
+   <div class="contact-card reveal"><span>📍</span><h3>LOCATION</h3><p>Add academy address here</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container footer-inner">
+  <a href="#home" class="logo">GRAND <span>BROWN.</span></a>
+  <p>© 2026 GRAND BROWN. All rights reserved.</p>
+  <p>LEARN • BUILD • SECURE • INNOVATE</p>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navlinks').classList.toggle('open');
+}
+document.querySelectorAll('.navlinks a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navlinks').classList.remove('open');
+ });
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.getElementById('enquiryForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('studentName').value.trim();
+ const phone=document.getElementById('studentPhone').value.trim();
+ const email=document.getElementById('studentEmail').value.trim();
+ const course=document.getElementById('courseChoice').value;
+ const message=document.getElementById('studentMessage').value.trim();
+
+ // Replace this placeholder with the academy's real WhatsApp number.
+ const academyNumber='91XXXXXXXXXX';
+
+ if(academyNumber.includes('X')){
+  alert('Please add the academy WhatsApp number in the website code first.');
+  return;
+ }
+ const text=`Hello GRAND BROWN! I would like to enquire about admission.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AEmail: ${encodeURIComponent(email)}%0ACourse: ${encodeURIComponent(course)}%0AMessage: ${encodeURIComponent(message)}`;
+ window.open(`https://wa.me/${academyNumber}?text=${text}`,'_blank');
+});
+</script>
+</body>
+</html>
